@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pañol – Gestión de herramientas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#1c2a2e;--mute:#5b6b6f;--line:#cfd8d6;--acc:#0e6b6b;--acc-ink:#fff;--ok:#1f7a3d;--okb:#dff2e5;--use:#1f5fa8;--useb:#dce9f8;--mt:#8a5a00;--mtb:#fbebc8;--out:#a42a2a;--outb:#f8dcdc;--gry:#e3e7e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201f;--card:#1d2c2b;--ink:#e6eeec;--mute:#9db0ad;--line:#334745;--acc:#4fc1b8;--acc-ink:#0b1a19;--ok:#7fdc9c;--okb:#1d3a29;--use:#8ebbf0;--useb:#1b3149;--mt:#f1c46a;--mtb:#3d3114;--out:#f19a9a;--outb:#442121;--gry:#2a3a39}}
+:root[data-theme="dark"]{--bg:#14201f;--card:#1d2c2b;--ink:#e6eeec;--mute:#9db0ad;--line:#334745;--acc:#4fc1b8;--acc-ink:#0b1a19;--ok:#7fdc9c;--okb:#1d3a29;--use:#8ebbf0;--useb:#1b3149;--mt:#f1c46a;--mtb:#3d3114;--out:#f19a9a;--outb:#442121;--gry:#2a3a39}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;margin:0;line-height:1.2}
+header{background:var(--ink);color:var(--bg);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:1.35rem}
+header label{font-size:.9rem;display:flex;gap:8px;align-items:center}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px;width:100%}
+header select{width:auto;color:var(--ink)}
+.banner{background:var(--mtb);color:var(--mt);padding:8px 16px;font-size:.92rem;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{min-height:44px;padding:0 16px;border:0;background:none;border-radius:6px;cursor:pointer;white-space:nowrap;font-weight:500}
+nav button[aria-current="page"]{background:var(--acc);color:var(--acc-ink)}
+main{max-width:1040px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row>*{flex:1 1 180px}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer;font-weight:600}
+.btn.sec{background:none;color:var(--acc)}.btn.dng{background:var(--out);border-color:var(--out);color:var(--card)}
+.btn.sm{min-height:44px;padding:0 12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.f{display:block;font-size:.9rem;color:var(--mute);font-weight:500}label.f>*{margin-top:4px;color:var(--ink)}
+.err{color:var(--out);font-size:.88rem;margin-top:3px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;font-weight:600}
+.s-Disponible,.s-devuelto{background:var(--okb);color:var(--ok)}.s-En-uso,.s-activo{background:var(--useb);color:var(--use)}
+.s-En-mantenimiento,.s-Vencido,.s-Amarillo{background:var(--mtb);color:var(--mt)}.s-Fuera-de-servicio,.s-cancelado,.s-Rojo,.s-Vencido2{background:var(--outb);color:var(--out)}
+.s-Verde{background:var(--okb);color:var(--ok)}.s-Gris{background:var(--gry);color:var(--mute)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.85rem;color:var(--mute);font-weight:600}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;padding:12px 16px;border-radius:8px;font-weight:600;z-index:9;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.toast.ok{background:var(--ok);color:var(--card)}.toast.err2{background:var(--out);color:var(--card)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi b{font:700 2rem "Barlow Semi Condensed",sans-serif;display:block}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.wrap{overflow-x:auto}
+@media (max-width:720px){
+ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+ table.t thead{display:none}
+ table.t tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:6px 10px}
+ table.t td{border:0;display:flex;justify-content:space-between;gap:12px;padding:5px 0;text-align:right}
+ table.t td::before{content:attr(data-l);color:var(--mute);font-size:.85rem;text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <h1>Pañol · Gestión de herramientas</h1>
+ <label>Rol simulado
+  <select v-model="rol" @change="vista='disp'" aria-label="Rol simulado">
+   <option value="encargado">Encargado del pañol</option><option value="profesor">Profesor (D-01)</option>
+   <option value="director">Director</option><option value="administrador">Administrador</option>
+  </select>
+ </label>
+</header>
+<div class="banner" role="note"><b>Datos de prueba:</b> los registros son ficticios y el rol está simulado, sin seguridad real. Los cambios se pierden al recargar.</div>
+<nav aria-label="Secciones">
+ <button v-for="n in menu" :key="n.id" :aria-current="vista===n.id?'page':null" @click="vista=n.id">{{n.t}}</button>
+</nav>
+<main>
+<p v-if="soloLectura" class="card" style="background:var(--useb);color:var(--use)">Tu rol puede consultar esta pantalla, pero no modificar registros.</p>
+
+<!-- DISPONIBILIDAD -->
+<section v-if="vista==='disp'">
+ <h2>Disponibilidad de herramientas</h2>
+ <div class="card"><div class="row">
+  <label class="f">Buscar por código o nombre<input v-model="q" placeholder="Ej.: taladro o H-04" @input="registrarConsulta"></label>
+  <label class="f">Estado<select v-model="fEstado"><option value="">Todos</option><option v-for="e in estados">{{e}}</option></select></label>
+  <label class="f">Categoría<select v-model="fCat"><option value="">Todas</option><option v-for="c in cats">{{c}}</option></select></label>
+ </div></div>
+ <div class="card wrap">
+  <p class="empty" v-if="!listaHerr.length">No hay herramientas que coincidan. <button class="btn sec sm" @click="q='';fEstado='';fCat=''">Limpiar filtros</button></p>
+  <table class="t" v-else><thead><tr><th>Código</th><th>Herramienta</th><th>Categoría</th><th>Ubicación</th><th>Estado</th></tr></thead>
+  <tbody><tr v-for="h in listaHerr" :key="h.codigo"><td data-l="Código">{{h.codigo}}</td><td data-l="Herramienta">{{h.nombre}}</td><td data-l="Categoría">{{h.categoria}}</td><td data-l="Ubicación">{{h.ubicacion}}</td><td data-l="Estado"><span class="badge" :class="'s-'+cls(h.estado)">{{h.estado}}</span></td></tr></tbody></table>
+ </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section v-if="vista==='herr'">
+ <h2>Herramientas</h2>
+ <form class="card" v-if="puedeEditar" @submit.prevent="altaHerr" novalidate>
+  <h3>Registrar herramienta</h3>
+  <div class="row" style="margin-top:10px">
+   <label class="f">Código *<input v-model="fh.codigo" placeholder="H-21"><span class="err" v-if="eh.codigo">{{eh.codigo}}</span></label>
+   <label class="f">Nombre *<input v-model="fh.nombre"><span class="err" v-if="eh.nombre">{{eh.nombre}}</span></label>
+   <label class="f">Categoría<select v-model="fh.categoria"><option v-for="c in cats">{{c}}</option></select></label>
+   <label class="f">Ubicación<input v-model="fh.ubicacion" placeholder="Estante A1"></label>
+  </div>
+  <p><button class="btn" type="submit">Guardar herramienta</button></p>
+ </form>
+ <div class="card wrap">
+  <table class="t"><thead><tr><th>Código</th><th>Herramienta</th><th>Ubicación</th><th>Estado</th><th v-if="puedeEditar">Acciones</th></tr></thead>
+  <tbody><tr v-for="h in herr" :key="h.codigo"><td data-l="Código">{{h.codigo}}</td><td data-l="Herramienta">{{h.nombre}}</td><td data-l="Ubicación">{{h.ubicacion}}</td>
+   <td data-l="Estado"><span class="badge" :class="'s-'+cls(h.estado)">{{h.estado}}</span></td>
+   <td data-l="Acciones" v-if="puedeEditar"><div class="acts">
+    <button class="btn sec sm" v-if="h.estado==='Fuera de servicio'" @click="setEstado(h,'Disponible')">Reactivar</button>
+    <template v-else-if="h.estado!=='En uso'">
+     <button class="btn dng sm" v-if="conf!==h.codigo" @click="conf=h.codigo">Dar de baja</button>
+     <template v-else><button class="btn dng sm" @click="setEstado(h,'Fuera de servicio');conf=''">Confirmar baja</button><button class="btn sec sm" @click="conf=''">Volver</button></template>
+    </template></div></td></tr></tbody></table>
+  <p class="err" style="color:var(--mute)">La baja es lógica: la herramienta queda «Fuera de servicio» y conserva su historial.</p>
+ </div>
+</section>
+
+<!-- PRESTAMOS -->
+<section v-if="vista==='pres'">
+ <h2>Préstamos</h2>
+ <form class="card" v-if="puedeEditar" @submit.prevent="altaPres" novalidate>
+  <h3>Registrar préstamo</h3>
+  <div class="row" style="margin-top:10px">
+   <label class="f">Herramienta disponible *<select v-model="fp.herr"><option value="">Elegí una…</option><option v-for="h in disponibles" :value="h.codigo">{{h.codigo}} · {{h.nombre}}</option></select><span class="err" v-if="ep.herr">{{ep.herr}}</span></label>
+   <label class="f">Profesor *<select v-model="fp.prof"><option value="">Elegí uno…</option><option v-for="p in profs" :value="p.id">{{p.id}} · {{p.nombre}}</option></select><span class="err" v-if="ep.prof">{{ep.prof}}</span></label>
+   <label class="f">Fecha prevista de devolución *<input type="date" v-model="fp.fecha" :min="hoy"><span class="err" v-if="ep.fecha">{{ep.fecha}}</span></label>
+   <label class="f">Observaciones (máx. 200)<input v-model="fp.obs" maxlength="200"><span class="err" v-if="ep.obs">{{ep.obs}}</span></label>
+  </div>
+  <p><button class="btn" type="submit">Registrar préstamo</button></p>
+ </form>
+ <div class="card"><label class="f" style="max-width:260px">Filtrar por estado<select v-model="fEP"><option value="">Todos</option><option>activo</option><option>vencido</option><option>devuelto</option><option>cancelado</option></select></label></div>
+ <div class="card wrap">
+  <p class="empty" v-if="!listaPres.length">No hay préstamos con ese filtro.</p>
+  <table class="t" v-else><thead><tr><th>N.º</th><th>Herramienta</th><th>Profesor</th><th>Prevista</th><th>Devuelta</th><th>Estado</th><th v-if="puedeEditar">Acciones</th></tr></thead>
+  <tbody><tr v-for="p in listaPres" :key="p.id"><td data-l="N.º">{{p.id}}</td><td data-l="Herramienta">{{p.herr}}</td><td data-l="Profesor">{{p.prof}}</td><td data-l="Prevista">{{p.prevista}}</td><td data-l="Devuelta">{{p.real||'—'}}</td>
+   <td data-l="Estado"><span class="badge" :class="'s-'+(estP(p)==='vencido'?'Vencido2':p.estado)">{{estP(p)}}{{p.estado==='devuelto'&&p.real>p.prevista?' (tarde)':''}}</span></td>
+   <td data-l="Acciones" v-if="puedeEditar"><div class="acts" v-if="p.estado==='activo'">
+    <button class="btn sm" @click="devolver(p,'Disponible')">Devolver</button>
+    <button class="btn sec sm" @click="devolver(p,'En mantenimiento')">Devolver con falla</button>
+    <button class="btn dng sm" v-if="conf!==p.id" @click="conf=p.id">Cancelar</button>
+    <template v-else><button class="btn dng sm" @click="cancelar(p)">Confirmar cancelación</button><button class="btn sec sm" @click="conf=''">Volver</button></template></div></td></tr></tbody></table>
+ </div>
+</section>
+
+<!-- MANTENIMIENTOS -->
+<section v-if="vista==='mant'">
+ <h2>Mantenimientos</h2>
+ <form class="card" v-if="puedeEditar" @submit.prevent="altaMant" novalidate>
+  <h3>Registrar mantenimiento</h3>
+  <div class="row" style="margin-top:10px">
+   <label class="f">Herramienta *<select v-model="fm.herr"><option value="">Elegí una…</option><option v-for="h in paraMant" :value="h.codigo">{{h.codigo}} · {{h.nombre}}</option></select><span class="err" v-if="em.herr">{{em.herr}}</span></label>
+   <label class="f">Motivo *<select v-model="fm.motivo"><option value="">Elegí uno…</option><option>Falla eléctrica</option><option>Rotura</option><option>Desgaste</option><option>Otro</option></select><span class="err" v-if="em.motivo">{{em.motivo}}</span></label>
+   <label class="f">Descripción<input v-model="fm.desc"></label>
+  </div>
+  <p><button class="btn" type="submit">Registrar mantenimiento</button></p>
+ </form>
+ <div class="card wrap">
+  <p class="empty" v-if="!mant.length">Todavía no hay mantenimientos.</p>
+  <table class="t" v-else><thead><tr><th>Herramienta</th><th>Motivo</th><th>Descripción</th><th>Inicio</th><th>Fin</th><th v-if="puedeEditar">Acciones</th></tr></thead>
+  <tbody><tr v-for="m in mant" :key="m.id"><td data-l="Herramienta">{{m.herr}}</td><td data-l="Motivo">{{m.motivo}}</td><td data-l="Descripción">{{m.desc||'—'}}</td><td data-l="Inicio">{{m.inicio}}</td><td data-l="Fin">{{m.fin||'En curso'}}</td>
+   <td data-l="Acciones" v-if="puedeEditar"><button class="btn sm" v-if="!m.fin" @click="cerrarMant(m)">Cerrar mantenimiento</button></td></tr></tbody></table>
+ </div>
+</section>
+
+<!-- TABLERO -->
+<section v-if="vista==='tab'">
+ <h2>Tablero de KPI</h2>
+ <p style="color:var(--mute)">Se calcula con los datos de prueba actuales. El KPI 4 usa el valor simulado del documento de indicadores (78 de 80 movimientos).</p>
+ <div class="kpis">
+  <div class="card kpi" v-for="k in kpis" :key="k.n"><span>{{k.n}}</span><b>{{k.v}}</b><small style="color:var(--mute)">Meta {{k.meta}} · {{k.det}}</small><p style="margin:8px 0 0"><span class="badge" :class="'s-'+k.col">{{k.etq}}</span></p></div>
+ </div>
+</section>
+</main>
+<div v-if="toast.m" class="toast" :class="toast.t==='ok'?'ok':'err2'" role="status">{{toast.m}}</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>
+const {createApp,ref,reactive,computed}=Vue;
+const hoy=new Date().toISOString().slice(0,10);
+const sumDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const nombres=[['Taladro de banco','Máquinas'],['Amoladora angular','Eléctricas'],['Soldadora eléctrica','Máquinas'],['Torno paralelo','Máquinas'],['Sierra caladora','Eléctricas'],['Multímetro','Medición'],['Pinza amperométrica','Medición'],['Lijadora orbital','Eléctricas'],['Atornillador inalámbrico','Eléctricas'],['Calibre digital','Medición'],['Escuadra metálica','Manuales'],['Martillo de bola','Manuales'],['Juego de llaves','Manuales'],['Pulidora','Eléctricas'],['Compresor de aire','Máquinas'],['Fresadora','Máquinas'],['Morsa de banco','Manuales'],['Soplete','Manuales'],['Cortadora de pared','Eléctricas'],['Pistola de calor','Eléctricas']];
+const enUso=['H-04','H-09','H-17'];
+const apellidos=['Gómez','Rossi','Pérez','Sosa','Díaz','Luna','Vega','Ríos','Acosta','Medina'];
+createApp({setup(){
+ const rol=ref('encargado'),vista=ref('disp'),q=ref(''),fEstado=ref(''),fCat=ref(''),fEP=ref(''),conf=ref('');
+ const estados=['Disponible','En uso','En mantenimiento','Fuera de servicio'],cats=['Eléctricas','Máquinas','Manuales','Medición'];
+ const herr=ref(nombres.map(([nombre,categoria],i)=>{const c='H-'+String(i+1).padStart(2,'0');return{codigo:c,nombre,categoria,ubicacion:'Estante '+'ABCD'[i%4]+(1+i%5),estado:enUso.includes(c)?'En uso':c==='H-12'?'En mantenimiento':c==='H-20'?'Fuera de servicio':'Disponible'}}));
+ const profs=apellidos.map((a,i)=>({id:'D-'+String(i+1).padStart(2,'0'),nombre:'Prof. '+a}));
+ const pres=ref([
+  {id:'P-01',herr:'H-04',prof:'D-01',prevista:sumDias(3),real:'',estado:'activo'},
+  {id:'P-02',herr:'H-09',prof:'D-03',prevista:sumDias(-2),real:'',estado:'activo'},
+  {id:'P-03',herr:'H-17',prof:'D-05',prevista:sumDias(1),real:'',estado:'activo'},
+  {id:'P-04',herr:'H-02',prof:'D-01',prevista:sumDias(-20),real:sumDias(-20),estado:'devuelto'},
+  {id:'P-05',herr:'H-06',prof:'D-02',prevista:sumDias(-15),real:sumDias(-13),estado:'devuelto'},
+  {id:'P-06',herr:'H-10',prof:'D-04',prevista:sumDias(-12),real:sumDias(-12),estado:'devuelto'},
+  {id:'P-07',herr:'H-13',prof:'D-01',prevista:sumDias(-9),real:sumDias(-10),estado:'devuelto'},
+  {id:'P-08',herr:'H-05',prof:'D-06',prevista:sumDias(-6),real:sumDias(-6),estado:'devuelto'},
+  {id:'P-09',herr:'H-15',prof:'D-02',prevista:sumDias(-5),real:'',estado:'cancelado'}]);
+ const mant=ref([{id:1,herr:'H-12',motivo:'Desgaste',desc:'Cambio de rodamientos',inicio:sumDias(-4),fin:''}]);
+ const consultaron=ref(new Set(['D-01','D-02','D-03','D-04','D-05','D-06','D-07']));
+ const toast=reactive({m:'',t:'ok'});let tm;
+ const aviso=(m,t='ok')=>{toast.m=m;toast.t=t;clearTimeout(tm);tm=setTimeout(()=>toast.m='',3500)};
+ const perms={encargado:['disp','herr','pres','mant','tab'],profesor:['disp','pres'],director:['disp','herr','pres','mant','tab'],administrador:['disp','herr','pres','mant','tab']};
+ const todas=[{id:'disp',t:'Disponibilidad'},{id:'herr',t:'Herramientas'},{id:'pres',t:'Préstamos'},{id:'mant',t:'Mantenimientos'},{id:'tab',t:'Tablero de KPI'}];
+ const menu=computed(()=>todas.filter(n=>perms[rol.value].includes(n.id)));
+ const puedeEditar=computed(()=>rol.value==='encargado');
+ const soloLectura=computed(()=>!puedeEditar.value&&['herr','pres','mant'].includes(vista.value)&&!(rol.value==='profesor'));
+ const cls=s=>s.replace(/ /g,'-');
+ const listaHerr=computed(()=>herr.value.filter(h=>(!fEstado.value||h.estado===fEstado.value)&&(!fCat.value||h.categoria===fCat.value)&&(h.codigo+' '+h.nombre).toLowerCase().includes(q.value.trim().toLowerCase())));
+ const registrarConsulta=()=>{if(rol.value==='profesor')consultaron.value=new Set([...consultaron.value,'D-01'])};
+ const estP=p=>p.estado==='activo'&&p.prevista<hoy?'vencido':p.estado;
+ const listaPres=computed(()=>pres.value.filter(p=>(rol.value!=='profesor'||p.prof==='D-01')&&(!fEP.value||estP(p)===fEP.value)).slice().reverse());
+ const disponibles=computed(()=>herr.value.filter(h=>h.estado==='Disponible'));
+ const paraMant=computed(()=>herr.value.filter(h=>['Disponible','En uso'].includes(h.estado)));
+ const setEstado=(h,e)=>{h.estado=e;aviso(h.codigo+': estado actualizado a «'+e+'».')};
+ // Alta herramienta
+ const fh=reactive({codigo:'',nombre:'',categoria:'Eléctricas',ubicacion:''}),eh=reactive({});
+ const altaHerr=()=>{eh.codigo=!/^H-\d{2,3}$/.test(fh.codigo.trim())?'Usá el formato H-21.':herr.value.some(h=>h.codigo===fh.codigo.trim())?'Ese código ya existe.':'';
+  eh.nombre=fh.nombre.trim().length<3||fh.nombre.trim().length>60?'El nombre debe tener entre 3 y 60 caracteres.':'';
+  if(eh.codigo||eh.nombre)return aviso('Revisá los campos marcados.','err');
+  herr.value.push({codigo:fh.codigo.trim(),nombre:fh.nombre.trim(),categoria:fh.categoria,ubicacion:fh.ubicacion||'Sin ubicación',estado:'Disponible'});
+  aviso('Herramienta '+fh.codigo.trim()+' registrada.');fh.codigo=fh.nombre=fh.ubicacion=''};
+ // Alta préstamo
+ const fp=reactive({herr:'',prof:'',fecha:'',obs:''}),ep=reactive({});
+ const altaPres=()=>{ep.herr=fp.herr?'':'Elegí una herramienta.';ep.prof=fp.prof?'':'Elegí un profesor.';
+  ep.fecha=!fp.fecha?'Indicá la fecha prevista.':fp.fecha<hoy?'La fecha no puede ser anterior a hoy.':'';ep.obs=fp.obs.length>200?'Máximo 200 caracteres.':'';
+  if(ep.herr||ep.prof||ep.fecha||ep.obs)return aviso('Revisá los campos marcados.','err');
+  const id='P-'+String(pres.value.length+1).padStart(2,'0');
+  pres.value.push({id,herr:fp.herr,prof:fp.prof,prevista:fp.fecha,real:'',estado:'activo'});
+  herr.value.find(h=>h.codigo===fp.herr).estado='En uso';aviso('Préstamo '+id+' registrado.');fp.herr=fp.prof=fp.fecha=fp.obs=''};
+ const devolver=(p,e)=>{p.estado='devuelto';p.real=hoy;herr.value.find(h=>h.codigo===p.herr).estado=e;aviso('Devolución de '+p.id+' registrada.')};
+ const cancelar=p=>{p.estado='cancelado';conf.value='';herr.value.find(h=>h.codigo===p.herr).estado='Disponible';aviso('Préstamo '+p.id+' cancelado. Queda en el historial.')};
+ // Mantenimiento
+ const fm=reactive({herr:'',motivo:'',desc:''}),em=reactive({});
+ const altaMant=()=>{em.herr=fm.herr?'':'Elegí una herramienta.';em.motivo=fm.motivo?'':'Elegí un motivo.';
+  if(em.herr||em.motivo)return aviso('Revisá los campos marcados.','err');
+  mant.value.push({id:mant.value.length+1,herr:fm.herr,motivo:fm.motivo,desc:fm.desc,inicio:hoy,fin:''});
+  herr.value.find(h=>h.codigo===fm.herr).estado='En mantenimiento';aviso('Mantenimiento registrado.');fm.herr=fm.motivo=fm.desc=''};
+ const cerrarMant=m=>{m.fin=hoy;herr.value.find(h=>h.codigo===m.herr).estado='Disponible';aviso('Mantenimiento cerrado: '+m.herr+' vuelve a estar disponible.')};
+ // KPI
+ const color=(v,meta,alto)=>{if(v===null)return['Gris','Gris – Sin datos'];const d=alto?meta-v:v-meta;return d<=0?['Verde','Verde – Cumple']:d<=10?['Amarillo','Amarillo – En riesgo']:['Rojo','Rojo – Crítico']};
+ const kpis=computed(()=>{
+  const n=herr.value.length,disp=herr.value.filter(h=>h.estado==='Disponible').length;
+  const dev=pres.value.filter(p=>p.estado==='devuelto'),tarde=dev.filter(p=>p.real>p.prevista).length;
+  const defs=[['Herramientas disponibles',n?disp/n*100:null,80,true,'≥ 80 %',disp+' de '+n],
+   ['Profesores que consultan',consultaron.value.size/profs.length*100,80,true,'≥ 80 %',consultaron.value.size+' de '+profs.length],
+   ['Préstamos devueltos fuera de fecha',dev.length?tarde/dev.length*100:null,10,false,'≤ 10 %',tarde+' de '+dev.length+' cerrados'],
+   ['Registro el mismo día',97.5,95,true,'≥ 95 %','78 de 80 (simulado)']];
+  return defs.map(([nm,v,meta,alto,mt,det])=>{const[c,e]=color(v,meta,alto);return{n:nm,v:v===null?'—':(Math.round(v*10)/10).toString().replace('.',',')+' %',meta:mt,det,col:c,etq:e}})});
+ return{rol,vista,q,fEstado,fCat,fEP,conf,estados,cats,herr,profs,mant,menu,puedeEditar,soloLectura,cls,listaHerr,registrarConsulta,estP,listaPres,disponibles,paraMant,setEstado,fh,eh,altaHerr,fp,ep,altaPres,devolver,cancelar,fm,em,altaMant,cerrarMant,kpis,toast,hoy}
+}}).mount('#app');
+</script>
+</body>
+</html>

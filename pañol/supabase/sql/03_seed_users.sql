@@ -1,0 +1,29 @@
+-- =====================================================================
+-- 03_seed_users.sql  ·  USUARIOS DE PRUEBA (email normal @example.com).
+--
+-- ⚠️  RECOMENDADO: NO correr este SQL crudo. Crea usuarios con la **Admin API**:
+--        npm run seed-users        (service_role/secret; NO publishable)
+--     GoTrue inserta `auth.users` + `auth.identities` correctamente.
+--
+-- POR QUÉ NO SQL CRUDO:
+--   * insertar `auth.identities` a mano es VERSIÓN-DEPENDIENTE (esquema `auth` interno);
+--   * dominio `@coop.test` + inserciones parciales → `Database error checking email`;
+--   * `auth.admin.listUsers`/`signIn` → `unexpected_failure` con filas `auth` rotas.
+--
+-- Si este SQL YA se ejecutó y rompió `auth`, LIMPIAR (ver 00_reset / 04_reparar_auth.sql):
+--   delete from auth.identities where user_id in (select id from auth.users where email like '%@coop.test');
+--   delete from auth.users       where email like '%@coop.test';
+--   delete from public.perfiles  where email like '%@coop.test';
+--
+-- Dominio: **email normal** `@example.com`. Contraseña inicial `Panol-2026!`. Usuarios:
+--   admin@example.com      administrador
+--   director@example.com   director
+--   encargado@example.com  encargado
+--   profesor@example.com   profesor
+--   alumno@example.com     alumno (socio)
+--   alumno2@example.com    alumno (socio)
+--   tesorero@example.com   tesorero
+-- =====================================================================
+
+-- (SQL de referencia; NO recomendado en Supabase. Usá `npm run seed-users`.)
+select 'Usá npm run seed-users con service_role; no insertar auth.* a mano' as aviso;
